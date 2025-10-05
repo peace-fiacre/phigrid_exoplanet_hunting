@@ -1,0 +1,400 @@
+#csv-result {
+    width: 100%;
+    max-width: 100%;
+    min-height: 120px;
+    max-height: 320px;
+    overflow-x: auto;
+    overflow-y: auto;
+    background: var(--color-panel-background);
+    color: var(--color-text-primary);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+    margin-top: 1rem;
+    padding: 1rem;
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 600px) {
+    #csv-result {
+        font-size: 0.9rem;
+        padding: 0.7rem;
+        max-height: 180px;
+    }
+}
+/*
+    STYLESHEET for "The Echo Lens"
+    Mission: A World Away
+    Lead UI/UX: Gemini AI
+    Lead Developer: Kpèssou ARO
+*/
+
+/* ============================================= */
+/* == V. GLOBAL VARIABLES (THE BRAND GUIDELINE) == */
+/* ============================================= */
+:root {
+    /* Colors */
+    --color-background: #0C0F1A; /* Deep Space Blue */
+    --color-panel-background: #141829; /* Darker Panel */
+    --color-text-primary: #E0E5F0;
+    --color-text-secondary: #8C96B4;
+    --color-accent: #FE8F05; /* Echo Orange */
+    --color-border: rgba(140, 150, 180, 0.15);
+
+    /* Typography */
+    --font-family-main: 'Exo 2', sans-serif;
+
+    /* Spacing & Borders */
+    --spacing-unit: 1rem;
+    --border-radius: 8px;
+
+    /* Transitions for subtle animations */
+    --transition-speed: 0.3s;
+}
+
+/* ============================================= */
+/* == I. BASE & RESET                         == */
+/* ============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-main);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+}
+
+/* ============================================= */
+/* == II. LAYOUT                              == */
+/* ============================================= */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    min-height: 100vh;
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        min-height: unset;
+    }
+    .panel {
+        min-width: 0;
+        width: 100%;
+        margin-bottom: 1.5rem;
+    }
+    .panel--central {
+        flex: unset;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 0.95rem;
+    }
+    .panel__title {
+        font-size: 1.1rem;
+    }
+    .results-card {
+        font-size: 0.95rem;
+        padding: 1rem;
+    }
+}
+
+.panel {
+    flex: 1;
+    padding: calc(var(--spacing-unit) * 2);
+    border-left: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+}
+
+/* CSV Upload Panel & Results */
+#csv-upload-panel {
+    margin-bottom: 1.5rem;
+}
+
+#csvForm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+#csvForm input[type="file"] {
+    padding: 0.5rem;
+    border-radius: var(--border-radius);
+    background: var(--color-panel-background);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    width: 100%;
+    max-width: 350px;
+}
+
+#csvForm button[type="submit"] {
+    background: var(--color-accent);
+    color: var(--color-background);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.5rem 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#csvForm button[type="submit"]:hover {
+    background: #ffb347;
+}
+
+#csv-result {
+    width: 100%;
+    max-width: 100%;
+    min-height: 120px;
+    max-height: 350px;
+    overflow-x: auto;
+    overflow-y: auto;
+    background: var(--color-panel-background);
+    color: var(--color-text-primary);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+    margin-top: 1rem;
+    padding: 1rem;
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.panel:first-child {
+    border-left: none;
+}
+
+.panel--central {
+    flex: 1.5; /* Give the central panel more space */
+    background-color: var(--color-panel-background);
+}
+
+.panel__title {
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding-bottom: var(--spacing-unit);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    color: var(--color-text-secondary);
+}
+
+.panel__content {
+    flex-grow: 1;
+}
+
+/* Helper Classes */
+.hidden {
+    display: none !important;
+}
+.placeholder-text--hidden {
+    opacity: 0;
+}
+
+
+/* ============================================= */
+/* == III. COMPONENTS                         == */
+/* ============================================= */
+
+/* Forms & Buttons */
+.form-label {
+    display: block;
+    margin-bottom: var(--spacing-unit);
+    color: var(--color-text-secondary);
+}
+
+.form-select {
+    width: 100%;
+    padding: var(--spacing-unit);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-main);
+    border-radius: var(--border-radius);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.cta-button {
+    width: 100%;
+    padding: var(--spacing-unit) calc(var(--spacing-unit) * 2);
+    font-family: var(--font-family-main);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-background);
+    background-color: var(--color-accent);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 15px rgba(254, 143, 5, 0.3);
+}
+
+
+/* Discovery Card */
+.results-card {
+    background-color: var(--color-panel-background);
+    padding: calc(var(--spacing-unit) * 2);
+    border-radius: var(--border-radius);
+}
+
+.result__name {
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    text-align: center;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-unit) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+.result-item:last-child{
+    border-bottom: none;
+}
+
+.result-item__label {
+    color: var(--color-text-secondary);
+}
+
+.result-item__value {
+    font-weight: 700;
+}
+
+.result-item__value--highlight {
+    color: var(--color-accent);
+}
+
+/* ============================================= */
+/* == IV. ANIMATIONS                          == */
+/* ============================================= */
+/* Animation for the panels booting up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Base state for animated elements */
+.is-booting .panel {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Staggered delay for each panel */
+.is-booting .panel:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+/* Progress bars */
+.result-item__bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+    position: relative;
+}
+
+.progress-bar {
+    height: 10px;
+    background-color: rgba(254, 143, 5, 0.1);
+    border-radius: 5px;
+    flex-grow: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar {
+    --progress: 0%;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent) 0%, rgba(254, 143, 5, 0.8) 100%);
+    width: var(--progress);
+    transition: width 0.5s ease-out;
+}
+
+.result-item__percent {
+    min-width: 50px;
+    color: var(--color-accent);
+    font-weight: bold;
+    margin-left: 10px;
+}
+.is-booting .panel:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Animation for the results card appearing */
+.results-card.is-appearing {
+    animation: fadeInUp 0.5s ease-out;
+}
+.loading-text {
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    text-align: center;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.5;
+    }
+}
+
+/* We will use a library for the chart, but this is a placeholder */
+#light-curve-chart {
+    width: 100%;
+    height: 300px;
+}
+
+/* On ajoute un style pour notre canvas et le placeholder */
+#lightCurveChart {
+    display: none; /* Initially hidden */
+}
+
+.placeholder-text {
+    /* Center the placeholder text */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--color-text-secondary);
+    font-size: 1.2rem;
+    transition: opacity var(--transition-speed) ease;
+}
+
+#display-content {
+    position: relative; /* Needed for absolute positioning of placeholder */
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Echo Lens - Exoplanet Hunter</title>
+    
+    <!-- Google Fonts: Exo 2 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Our Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container is-booting">
+
+        <!-- ============================================= -->
+        <!-- == PANEL 1: CONTROLS                         == -->
+        <!-- ============================================= -->
+        <div class="panel" id="controls-panel">
+            <h2 class="panel__title">1. Telescope Targeting</h2>
+            <div class="panel__content">
+                <label for="sky-sector" class="form-label">Select a sky sector to analyze:</label>
+                <select id="sky-sector" class="form-select">
+                    <option value="tess-14">TESS Data - Sector 14</option>
+                    <option value="kepler-62">Kepler-62 System</option>
+                    <option value="trappist-1">TRAPPIST-1 System</option>
+                </select>
+                <button class="cta-button" id="launch-button">HUNT FOR ECHOES</button>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- == PANEL 2: REACTOR CORE (VISUALIZATION)   == -->
+        <!-- ============================================= -->
+        <div class="panel panel--central" id="display-panel">
+            <h2 class="panel__title">2. Light Curve Analysis</h2>
+            <div class="panel__content" id="display-content">
+                <!-- Placeholder for the canva -->
+                <canvas id="lightCurveChart"></canvas>
+                <!-- This is where the magic happens (JS controlled) -->
+                <div class="placeholder-text" id="central-placeholder">Awaiting telescope command...</div>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- == PANEL 3: DISCOVERY CARD                 == -->
+        <!-- ============================================= -->
+        <div class="panel" id="results-panel">
+            <h2 class="panel__title">3. Discovery Card</h2>
+            <div class="panel__content" id="results-content">
+                <!-- This will be populated by JavaScript -->
+                 <div class="placeholder-text placeholder-text--hidden" id="no-results-text">No conclusive echo found in this sector.</div>
+                 <div class="results-card hidden" id="results-card">
+                    <h3 class="result__name" id="result-name">--</h3>
+                    <div class="result-item">
+                        <span class="result-item__label">Distance:</span>
+                        <span class="result-item__value" id="result-distance">--</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-item__label">Orbital Period (Year):</span>
+                        <span class="result-item__value" id="result-period">--</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-item__label">Size (vs Earth):</span>
+                        <span class="result-item__value" id="result-size">--</span>
+                    </div>
+                     <div class="result-item">
+                        <span class="result-item__label">Habitability Index:</span>
+                        <span class="result-item__value result-item__value--highlight" id="result-habitability">--</span>
+                    </div>
+                 </div>
+            </div>
+        </div>
+
+    </main>
+    
+    <!-- Our Script -->
+    <script src="script.js"></script>
+</body>
+</html>

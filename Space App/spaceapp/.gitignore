@@ -1,0 +1,27 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+# Ne pas ignorer tout le dossier ("*") — cela empêchait Git de suivre les sources.
+# Ignorer seulement les fichiers/dossiers générés par l'environnement virtuel
+
+# fichier de configuration de venv
+pyvenv.cfg
+
+# dossiers et caches Python
+__pycache__/
+*.py[cod]
+
+# virtual environment folders (Windows/UNIX)
+Lib/
+Scripts/
+Include/
+Lib/site-packages/
+env/
+venv/
+.Python
+
+# distributions / build
+build/
+dist/
+*.egg-info/
+
+# notebook checkpoints
+.ipynb_checkpoints/
